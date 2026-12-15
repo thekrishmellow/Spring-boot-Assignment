@@ -52,7 +52,7 @@ public class Developer {
             joinColumns = @JoinColumn(name = "developer_id"), //FK pointing to this(Developer) entity
             inverseJoinColumns = @JoinColumn(name = "skill_id")
      )
-    private List<Skill> skills;
+    private List<Skill> skills = new ArrayList<>();
 
     @Column(name = "linkedin_url",
             unique = true)
@@ -77,6 +77,7 @@ public class Developer {
     private List<Project> ownedProjects = new ArrayList<>();
 
     @OneToMany(mappedBy = "developer", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<ProjectMember> enrolledProjects = new ArrayList<>();
 
     @PrePersist
@@ -148,27 +149,31 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
         if (this.skills == null) {
             this.skills = new ArrayList<>();
+        } else {
+            this.skills.clear();
         }
-
-        this.skills.addAll(skills);
-
+        if (skills != null) {
+            this.skills.addAll(skills);
+        }
     }
 
     public void addSkill(Skill skill) {
-        if (skills == null) {
-            skills = new ArrayList<>();
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
         }
-        this.skills.add(skill);
+        if (skill != null) {
+            this.skills.add(skill);
+        }
     }
 
     public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        if (skills != null) {
             this.skills.addAll(skills);
         }
     }

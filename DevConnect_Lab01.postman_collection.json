@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "DevConnect API - Lab 01 (Group B - 25BCS10208)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Verification requests for Developer and Project modules"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "developerId", "value": "1" },
+    { "key": "projectId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "GET Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/status" }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Krishna Bhatia\",\n  \"email\": \"krishna@devconnect.io\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Backend developer building Spring Boot APIs\",\n  \"city\": \"Bengaluru\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"linkedInUrl\": \"https://linkedin.com/in/krishnabhatia\",\n  \"gitHubUrl\": \"https://github.com/krishnabhatia\",\n  \"yearsOfExperience\": 2.0\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Duplicate Developer (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"krishna@devconnect.io\",\n  \"phoneNumber\": \"+91-9999999999\",\n  \"bio\": \"Should conflict\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers" }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/{{developerId}}" }
+        },
+        {
+          "name": "Get Unknown Developer (Expect 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/99999" }
+        },
+        {
+          "name": "Search Developers By Skill (Match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/search?skill=java" }
+        },
+        {
+          "name": "Search Developers By Skill (No Match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/search?skill=Rust" }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Krishna B\",\n  \"email\": \"krishna@devconnect.io\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Full update bio\",\n  \"city\": \"Pune\",\n  \"skills\": [\"Java\", \"Docker\"],\n  \"linkedInUrl\": \"https://linkedin.com/in/krishnabhatia\",\n  \"gitHubUrl\": \"https://github.com/krishnabhatia\",\n  \"yearsOfExperience\": 3.0\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/{{developerId}}"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Delhi\",\n  \"bio\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/{{developerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Platform\",\n  \"description\": \"Developer collaboration backend\",\n  \"ownerId\": 1,\n  \"skills\": [\"Java\", \"Spring Boot\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Create Project Unknown Owner (Expect 404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Orphan Project\",\n  \"description\": \"Missing owner\",\n  \"ownerId\": 99999\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects" }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/{{projectId}}" }
+        },
+        {
+          "name": "Get Unknown Project (Expect 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/99999" }
+        },
+        {
+          "name": "Search Projects By Skill (Match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/search?skill=spring boot" }
+        },
+        {
+          "name": "Search Projects By Skill (No Match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/search?skill=Rust" }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/developer/{{developerId}}" }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect v2\",\n  \"description\": \"Updated full description\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1,\n  \"skills\": [\"PostgreSQL\", \"Spring Boot\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\",\n  \"title\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

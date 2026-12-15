@@ -1,82 +1,152 @@
 package com.devconnect.DevConnect.dto.developer;
 
 import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.model.Skill;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Response DTO representing a Developer profile at the API boundary.
+ */
 public class DeveloperResponseDTO {
 
     private Long id;
     private String name;
     private String email;
+    private String phoneNumber;
     private String bio;
+    private String city;
     private Double yearsOfExperience;
     private String githubUrl;
     private String linkedinUrl;
-    private List<String> skills;    // Flattened from Set<Skill> — client gets names only
-//    private int activeProjectCount; // Computed field — not a column in the developer table
+    private List<String> skills;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    public DeveloperResponseDTO() {
+    }
 
-    // -------------------------------------------------------------------------
-    // Static Factory Method
-    // -------------------------------------------------------------------------
-
-    /**
-     * Creates a {@link DeveloperResponseDTO} from a {@link Developer} entity.
-     *
-     * This is a static factory method, not a mapper class. For the scale of
-     * DevConnect, in-class mapping is clear and maintainable. If the project
-     * grows to need more complex mapping, a dedicated mapper (MapStruct) is
-     * the recommended next step.
-     *
-     * @param developer the Developer entity loaded from the repository; must not be null
-     * @return a fully populated DeveloperResponse
-     */
     public static DeveloperResponseDTO from(Developer developer) {
         DeveloperResponseDTO response = new DeveloperResponseDTO();
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
         response.email = developer.getEmail();
+        response.phoneNumber = developer.getPhoneNumber();
         response.bio = developer.getBio();
+        response.city = developer.getCity();
         response.yearsOfExperience = developer.getYearsOfExperience();
         response.githubUrl = developer.getGithubInURL();
         response.linkedinUrl = developer.getLinkedInURL();
 
-        // Map the Set<Skill> to a List<String> of skill names
-        // The null check guards against lazy-loading scenarios where skills
-        // might not have been fetched from the database yet.
         if (developer.getSkills() != null) {
             response.skills = developer.getSkills()
                     .stream()
-                    .map(skill -> skill.getName())
-                    .sorted()
-                    .collect(Collectors.toList());
+                    .map(Skill::getName)
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .toList();
         } else {
             response.skills = List.of();
         }
 
-        // Compute the number of active project memberships.
-        // ProjectMember has a status field; we count only ACTIVE memberships.
-//        if (developer.getProjectMembers() != null) {
-//            response.activeProjectCount = (int) developer.getProjectMembers()
-//                    .stream()
-//                    .filter(pm -> "ACTIVE".equals(pm.getStatus()))
-//                    .count();
-//        } else {
-//            response.activeProjectCount = 0;
-//        }
-
         response.createdAt = developer.getCreatedAt();
         response.updatedAt = developer.getUpdatedAt();
-
         return response;
     }
 
+    public Long getId() {
+        return id;
+    }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
+    public String getName() {
+        return name;
+    }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public Double getYearsOfExperience() {
+        return yearsOfExperience;
+    }
+
+    public void setYearsOfExperience(Double yearsOfExperience) {
+        this.yearsOfExperience = yearsOfExperience;
+    }
+
+    public String getGithubUrl() {
+        return githubUrl;
+    }
+
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
+    }
+
+    public String getLinkedinUrl() {
+        return linkedinUrl;
+    }
+
+    public void setLinkedinUrl(String linkedinUrl) {
+        this.linkedinUrl = linkedinUrl;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }
